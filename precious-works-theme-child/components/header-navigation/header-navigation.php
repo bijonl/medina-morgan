@@ -3,11 +3,24 @@ $mobile_site_logo = get_field('mobile_site_logo', 'options');
 $image_alt = get_post_meta($site_logo, '_wp_attachment_image_alt', TRUE);
 $site_name = get_site_option('blogname'); 
 $header_button = get_field('header_button', 'options');
+$phone_number = get_field('phone_number', 'options');
 
 ?>
 
 
 <header id="site-header" class="site-header">
+  <?php if(!empty($phone_number)) { ?>
+    <div class="utility-nav-container container text-white pb-sm-3">
+      <div class="utility-nav-row row">
+        <div class="utility-nav-col col text-end">
+          <a class="text-white d-flex align-items-center justify-content-center justify-content-sm-end" href="<?php echo $phone_number  ?>">
+            <i class="fa-solid fa-phone me-2"></i>
+            <?php echo $phone_number ?>
+          </a>
+        </div>
+      </div>
+    </div>
+  <?php } ?>
   <div class="site-header-container container">
     <div class="site-header-row row align-items-center">
       <!-- Shared Logo -->

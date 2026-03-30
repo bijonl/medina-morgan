@@ -1,4 +1,7 @@
 <?php $services = get_field('services');
+$format = get_field('format') ? get_field('format') : 'slider'; 
+$sliderFormat = $format === 'format'; 
+$cardFormat = $format === 'cards'; 
 include(locate_template('blocks/partials/global-block-variables.php')); 
 
 $has_content = have_rows('services') || $has_title_area;
@@ -7,7 +10,8 @@ if(!$has_content) {
     include __DIR__ . '/demo.php';
     return; 
 } 
-$count = 0;  
+$count = 0; 
+
 ?>
 
 <section <?php echo pw_block_section_classes($block) ?>>
@@ -15,25 +19,47 @@ $count = 0;
         <?php include(locate_template('blocks/partials/title-area.php')); ?> 
     </div>
 
-    <div class="service-glide">
-        <div class="glide__track" data-glide-el="track">
-            <div class="service-row row glide__slides">
+    <div class="<?php echo $sliderFormat ? 'service-glide' : 'service-cards-container container' ?>">
+        <?php if($sliderFormat) { ?>
+            <div class="glide__track" data-glide-el="track">
+        <?php } ?>
+            <div class="service-row row <?php echo $sliderFormat ? 'glide__slides' : 'row-cols-lg-3 row-cols-md-2 row-cols-1' ?>">
                 <?php foreach ($services as $id) { 
                     $count++; 
                     $first_slide = $count === 1; 
                     $last_slide = $count === count($services); 
                     ?>
+
+                    <?php if($sliderFormat) { ?>
                         <div class="service-col mx-0 col glide__slide <?php echo $first_slide ? 'first' : '' ?> <?php echo $last_slide ? 'last' : '' ?> text-center <?php echo $count % 2 !== 0 ? 'background-tertiary' : 'background-light-gray' ?>">
+
+                    <?php } else { ?>
+                        <div class="service-col mx-0 col mx-auto">
+
+                    <?php } ?>
                             <?php include(locate_template('components/variables/service-variables.php')); ?>
                             <article class="service-member-card">
-                                <div class="service-image-wrapper">
-                                     <a 
+                                <div class="service-image-wrapper position-relative" 
+                                    <?php if($cardFormat) { ?>
+                                        style="background-image: url('<?php echo wp_get_attachment_image_url($service_image_id, 'service-card', false) ?>');  
+                                         background-repeat: no-repeat; background-size: cover;"
+                                    <?php } ?>
+                                >
+                                    
+                                       <a 
                                         href="<?php echo esc_url(get_the_permalink($id)); ?>" 
                                         target="<?php echo '_self'; ?>" 
                                         aria-label="see <?php echo esc_attr($service_display_name); ?> page"
-                                    >
+                                        >
+                                        <?php if($sliderFormat) { ?>
                                         <?php echo wp_get_attachment_image($service_image_id, 'service-card', false, array('class' => 'mx-auto h-auto')) ?>
-                                    </a>
+                                        <?php } else { ?>
+                                            <div class="overlay position-absolute"></div>
+                                        <?php } ?>
+                                        </a>
+
+                             
+                                    
                                 </div>
                                 <div class="service-meta-wrapper mx-auto d-flex justify-content-between align-items-center">
                                     <div class="service-text-wrapper">
@@ -65,7 +91,12 @@ $count = 0;
                         </div>
                 <?php }; ?>
             </div> 
-        </div>
+        <?php if($sliderFormat) { ?> 
+        <!-- closes glide track -->
+        </div> 
+        <?php } ?>
+     
+        <?php if($sliderFormat) { ?> 
          <div class="glide__arrows" data-glide-el="controls">
             <button class="glide__arrow glide__arrow--left" data-glide-dir="<">
                 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -89,6 +120,7 @@ $count = 0;
                     </defs>
                 </svg>
             </button>
+        <?php } ?>
         </div>
     </div>
 

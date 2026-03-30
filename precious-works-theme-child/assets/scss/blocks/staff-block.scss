@@ -11,6 +11,7 @@
     .staff-container {
         .staff-row {
             .staff-col {
+                padding-bottom: 30px; 
                 &:last-child {
                     .staff-member-card {
                         @include media-breakpoint-down(sm) {

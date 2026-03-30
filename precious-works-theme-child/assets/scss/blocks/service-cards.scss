@@ -12,6 +12,55 @@
             
         } 
     }
+    .service-cards-container {
+        padding-top: 20px; 
+        padding-bottom: 45px; 
+        .service-row {
+            .service-col {
+                text-align: center;
+                .service-member-card {
+                    position: relative; 
+                    &.resized {
+                        .button-area-wrapper {
+                            position: absolute; 
+                            bottom: 30px;
+                            left: 0; 
+                            right: 0; 
+                        }
+                    }
+                    border-radius: 12px;
+                    position: relative;
+                    border: solid 1px rgb(54 5 132 / 50%); 
+                    padding-bottom: 30px; 
+                    transition: all 0.2s ease;
+                    &:hover {
+                        transform: scale(1.02);
+                        transition: all 0.5s ease;
+                        border: solid 2px rgb(54 5 132); 
+                    }
+                    .service-image-wrapper {
+                        border-radius: 12px 12px 0px 0px;
+                        height: 300px; 
+                        margin-bottom: 30px ; 
+                        padding-bottom: 0; 
+                        background-position: center;
+                    }
+                    .service-meta-wrapper {
+                        width: 90%; 
+                        .service-text-wrapper {
+                            .service-title {
+                                width: 80%; 
+                                @include media-breakpoint-down(lg) {
+                                    width: 100%; 
+                                    font-size: 25px; 
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
     .service-col  {
         padding-top: 25px; 
         aspect-ratio: 8/10;

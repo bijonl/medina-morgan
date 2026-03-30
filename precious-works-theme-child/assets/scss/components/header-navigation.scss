@@ -3,7 +3,7 @@
 // ===============================
 .site-header {
   background-color: $header-background;
-  padding-top: 40px; 
+  padding-top: 16px; 
   padding-bottom: 40px; 
   position: relative; 
   z-index: 1020;
@@ -19,6 +19,16 @@
       // position: sticky;
       top: 0;
       z-index: 1020;
+      .utility-nav-container {
+        @include media-breakpoint-down(sm) {
+          position: fixed;
+          background-color: $color-secondary; 
+          padding-top: 10px; 
+          padding-bottom: 10px; 
+          text-align: center;
+        }
+     
+      }
   }
 
   .site-header-container {

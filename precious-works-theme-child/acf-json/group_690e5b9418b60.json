@@ -21,6 +21,35 @@
             "endpoint": 0
         },
         {
+            "key": "field_69ca762dfad3b",
+            "label": "Format",
+            "name": "format",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "slider": "Slider",
+                "cards": "Cards"
+            },
+            "default_value": false,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
+        },
+        {
             "key": "field_690e5bb3f693a",
             "label": "Services",
             "name": "services",
@@ -69,5 +98,6 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1762548681
+    "display_title": "",
+    "modified": 1774876253
 }
