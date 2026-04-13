@@ -7661,6 +7661,9 @@ small, .small {
 .site-header .mobile-logo {
   width: 200px;
 }
+.site-header .utility-nav-col {
+  font-size: 22px;
+}
 .site-header.is-scrolling {
   top: 0;
   z-index: 1020;
@@ -8556,6 +8559,21 @@ small, .small {
 .service-slider-cards-block-section .service-cards-container {
   padding-top: 20px;
   padding-bottom: 45px;
+}
+.service-slider-cards-block-section .service-cards-container .service-row::-webkit-scrollbar {
+  height: 8px;
+}
+.service-slider-cards-block-section .service-cards-container .service-row::-webkit-scrollbar-track {
+  background: #eee;
+}
+.service-slider-cards-block-section .service-cards-container .service-row::-webkit-scrollbar-thumb {
+  background: #360584;
+  border-radius: 4px;
+}
+.service-slider-cards-block-section .service-cards-container .service-row {
+  flex-wrap: nowrap;
+  overflow-x: scroll;
+  padding-bottom: 30px;
 }
 .service-slider-cards-block-section .service-cards-container .service-row .service-col {
   text-align: center;
