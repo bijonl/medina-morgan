@@ -7650,7 +7650,7 @@ small, .small {
 
 .site-header {
   background-color: #000000;
-  padding-top: 16px;
+  padding-top: 40px;
   padding-bottom: 40px;
   position: relative;
   z-index: 1020;
@@ -7661,21 +7661,9 @@ small, .small {
 .site-header .mobile-logo {
   width: 200px;
 }
-.site-header .utility-nav-col {
-  font-size: 22px;
-}
 .site-header.is-scrolling {
   top: 0;
   z-index: 1020;
-}
-@media (max-width: 575.98px) {
-  .site-header.is-scrolling .utility-nav-container {
-    position: fixed;
-    background-color: #360584;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    text-align: center;
-  }
 }
 .site-header .site-header-container .site-header-row {
   display: flex;
@@ -8555,66 +8543,6 @@ small, .small {
 }
 .service-slider-cards-block-section .section-title-wrapper .title-area-container .title-area-row .title-area-col .title-area-content-wrapper {
   padding-bottom: 0;
-}
-.service-slider-cards-block-section .service-cards-container {
-  padding-top: 20px;
-  padding-bottom: 45px;
-}
-.service-slider-cards-block-section .service-cards-container .service-row::-webkit-scrollbar {
-  height: 8px;
-}
-.service-slider-cards-block-section .service-cards-container .service-row::-webkit-scrollbar-track {
-  background: #eee;
-}
-.service-slider-cards-block-section .service-cards-container .service-row::-webkit-scrollbar-thumb {
-  background: #360584;
-  border-radius: 4px;
-}
-.service-slider-cards-block-section .service-cards-container .service-row {
-  flex-wrap: nowrap;
-  overflow-x: scroll;
-  padding-bottom: 30px;
-}
-.service-slider-cards-block-section .service-cards-container .service-row .service-col {
-  text-align: center;
-}
-.service-slider-cards-block-section .service-cards-container .service-row .service-col .service-member-card {
-  position: relative;
-  border-radius: 12px;
-  position: relative;
-  border: solid 1px rgba(54, 5, 132, 0.5);
-  padding-bottom: 30px;
-  transition: all 0.2s ease;
-}
-.service-slider-cards-block-section .service-cards-container .service-row .service-col .service-member-card.resized .button-area-wrapper {
-  position: absolute;
-  bottom: 30px;
-  left: 0;
-  right: 0;
-}
-.service-slider-cards-block-section .service-cards-container .service-row .service-col .service-member-card:hover {
-  transform: scale(1.02);
-  transition: all 0.5s ease;
-  border: solid 2px rgb(54, 5, 132);
-}
-.service-slider-cards-block-section .service-cards-container .service-row .service-col .service-member-card .service-image-wrapper {
-  border-radius: 12px 12px 0px 0px;
-  height: 300px;
-  margin-bottom: 30px;
-  padding-bottom: 0;
-  background-position: center;
-}
-.service-slider-cards-block-section .service-cards-container .service-row .service-col .service-member-card .service-meta-wrapper {
-  width: 90%;
-}
-.service-slider-cards-block-section .service-cards-container .service-row .service-col .service-member-card .service-meta-wrapper .service-text-wrapper .service-title {
-  width: 80%;
-}
-@media (max-width: 991.98px) {
-  .service-slider-cards-block-section .service-cards-container .service-row .service-col .service-member-card .service-meta-wrapper .service-text-wrapper .service-title {
-    width: 100%;
-    font-size: 25px;
-  }
 }
 .service-slider-cards-block-section .service-col {
   padding-top: 25px;
