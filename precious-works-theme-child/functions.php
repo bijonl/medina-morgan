@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $theme = wp_get_theme();
 define( 'PW_THEME_CHILD_VERSION', $theme->get( 'Version' ) );
 require_once get_stylesheet_directory() . '/includes/acf-options.php';
+require_once get_stylesheet_directory() . '/includes/schema.php';
 require_once get_stylesheet_directory() . '/includes/custom-post-types/staff.php';
 require_once get_stylesheet_directory() . '/includes/custom-post-types/services.php';
 require_once get_stylesheet_directory() . '/includes/custom-post-types/homepage-slides.php';
@@ -102,4 +103,5 @@ function career_accordions_shortcode($atts, $content = null) {
     return ob_get_clean();
 }
 add_shortcode('career-accordions', 'career_accordions_shortcode');
+
 
