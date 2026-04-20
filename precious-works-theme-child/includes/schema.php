@@ -46,7 +46,7 @@ function mm_add_homepage_schema() {
         $telephone ? [
             "@type" => "ContactPoint",
             "telephone" => $telephone,
-            "contactType" => "customer service",
+            "contactType" => "primary number",
             "areaServed" => "US"
         ] : null,
 
@@ -495,4 +495,54 @@ function mm_add_staff_schema() {
     echo '<script type="application/ld+json">' .
         json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) .
     '</script>';
+}
+
+function mm_get_bar_admissions() {
+
+    $bar_list = [];
+
+    if ( have_rows('bar_admissions') ) {
+
+        while ( have_rows('bar_admissions') ) {
+            the_row();
+
+            $admission_id = get_sub_field('admission');
+
+            if ( $admission_id ) {
+
+                $term = get_term_by('id', $admission_id, 'admissions');
+
+                if ( $term && ! is_wp_error($term) ) {
+                    $bar_list[] = $term->name;
+                }
+            }
+        }
+    }
+
+    return $bar_list;
+}
+
+function mm_get_education() {
+
+    $education_list = [];
+
+    if ( have_rows('education') ) {
+
+        while ( have_rows('education') ) {
+            the_row();
+
+            $school_id = get_sub_field('school');
+
+            if ( $school_id ) {
+
+                $term = get_term_by('id', $school_id, 'education');
+
+                if ( $term && ! is_wp_error($term) ) {
+                    $education_list[] = $term->name;
+                }
+            }
+        }
+    }
+
+    return $education_list;
 }
