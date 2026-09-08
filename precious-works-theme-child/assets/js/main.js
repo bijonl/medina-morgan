@@ -79,48 +79,23 @@ if (document.querySelector('.service-glide')) {
 }
 
 function setEqualHeight(className) {
-  const elements = document.querySelectorAll(`.${className}`);
-  if (!elements.length) return;
+    const elements = document.querySelectorAll(`.${className}`);
+    if (!elements.length) return;
 
-  // Reset heights + remove class first
-  elements.forEach(el => {
-    el.style.height = 'auto';
-    el.classList.remove('resized');
-  });
+    // Reset heights first (in case of resize)
+    elements.forEach(el => el.style.height = 'auto');
 
-  // Find the tallest element
-  let maxHeight = 0;
-  elements.forEach(el => {
-    const elHeight = el.offsetHeight;
-    if (elHeight > maxHeight) maxHeight = elHeight;
-  });
-
-  // Set all elements to tallest height + add class
-  elements.forEach(el => {
-    if (el.offsetHeight < maxHeight) {
-      el.style.height = maxHeight + 'px';
-      el.classList.add('resized');
-    }
-  });
-}
-
-function handleEqualHeights() {
-  if (window.innerWidth >= 600 && window.innerWidth <= 1200) {
-    setEqualHeight('service-member-card');
-  } else {
-    // reset when خارج range
-    document.querySelectorAll('.service-member-card').forEach(el => {
-      el.style.height = 'auto';
-      el.classList.remove('resized');
+    // Find the tallest element
+    let maxHeight = 0;
+    elements.forEach(el => {
+        const elHeight = el.offsetHeight;
+        if (elHeight > maxHeight) maxHeight = elHeight;
     });
-  }
+
+    // Set all elements to tallest height
+    elements.forEach(el => el.style.height = maxHeight + 'px');
 }
 
-// Run on load
-window.addEventListener('load', handleEqualHeights);
-
-// Run on resize
-window.addEventListener('resize', handleEqualHeights);
 // Usage example
 setEqualHeight('single-post-tile');
 
